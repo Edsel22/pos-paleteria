@@ -1,0 +1,20 @@
+
+{
+  "name": "Paletería Mabel POS",
+  "short_name": "POS Mabel",
+  "description": "Punto de venta offline para paletería",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
