@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paleteria-mabel-pos-v1';
+const CACHE_NAME = 'paleteria-mabel-pos-v2';
 const ASSETS = [
   './',
   './index.html',
