@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#e11d48">
+  <title>Paletería Mabel - Punto de Venta</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Paletería Mabel</span>
+      <span id="resumen-hoy" class="brand-sub">Hoy: $0.00 · 0 tickets</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-respaldo" class="btn-outline" type="button">Respaldar JSON</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="catalog-pane">
+      <div class="controls-bar">
+        <input id="input-busqueda" class="search-input" type="search" placeholder="Buscar paleta, helado o agua..." autocomplete="off">
+        <div id="barra-categorias" class="categories-row"></div>
+      </div>
+      <div id="grid-productos" class="products-grid"></div>
+    </section>
+
+    <aside id="ticket-panel" class="ticket-panel">
+      <div class="ticket-header">
+        <div>
+          <h2>Ticket actual</h2>
+          <span id="cantidad-articulos" class="muted-small">0 artículos</span>
+        </div>
+        <div class="ticket-header-btns">
+          <button id="btn-vaciar" class="btn-text-danger" type="button">Vaciar</button>
+          <button id="btn-cerrar-ticket" class="btn-icon-close" type="button" aria-label="Cerrar ticket">✕</button>
+        </div>
+      </div>
+
+      <div id="lista-carrito" class="cart-list">
+        <p class="empty-state">Toca un producto para agregarlo al ticket.</p>
+      </div>
+
+      <div class="ticket-footer">
+        <div class="total-row">
+          <span>TOTAL</span>
+          <strong id="total-carrito">$0.00</strong>
+        </div>
+        <button id="btn-cobrar" class="btn-primary-lg" type="button" disabled>Cobrar</button>
+      </div>
+    </aside>
+  </main>
+
+  <button id="mobile-cart-bar" class="mobile-cart-bar" type="button">
+    <span id="mobile-cart-info">0 artículos · $0.00</span>
+    <strong>Ver ticket →</strong>
+  </button>
+
+  <div id="modal-extras" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="extras-titulo">Extras y sabores</h3>
+      <div id="lista-extras" class="extras-grid"></div>
+      <label class="field-label" for="input-nota-sabor">Sabores o nota rápida (opcional)</label>
+      <input id="input-nota-sabor" class="text-input" type="text" placeholder="Ej. Limón y mango, poco chamoy">
+      <div class="modal-actions">
+        <button id="btn-extras-cancelar" class="btn-secondary" type="button">Cancelar</button>
+        <button id="btn-extras-directo" class="btn-outline-dark" type="button">Sin extras</button>
+        <button id="btn-extras-agregar" class="btn-primary" type="button">Agregar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-cobro" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Finalizar cobro</h3>
+      <div class="cobro-total-box">
+        <span>Total a cobrar</span>
+        <strong id="cobro-total">$0.00</strong>
+      </div>
+
+      <span class="field-label">Método de pago</span>
+      <div id="metodos-pago" class="segmented-row">
+        <button type="button" class="seg-btn active" data-metodo="efectivo">Efectivo</button>
+        <button type="button" class="seg-btn" data-metodo="transferencia">Transferencia</button>
+        <button type="button" class="seg-btn" data-metodo="tarjeta">Tarjeta</button>
+      </div>
+
+      <div id="seccion-efectivo">
+        <span class="field-label">Paga con</span>
+        <div id="botones-rapidos" class="quick-cash-row">
+          <button type="button" class="cash-btn" data-monto="exacto">Exacto</button>
+          <button type="button" class="cash-btn" data-monto="50">$50</button>
+          <button type="button" class="cash-btn" data-monto="100">$100</button>
+          <button type="button" class="cash-btn" data-monto="200">$200</button>
+          <button type="button" class="cash-btn" data-monto="500">$500</button>
+        </div>
+        <input id="input-pago-con" class="text-input cash-input" type="number" inputmode="decimal" step="0.50" min="0" placeholder="0.00">
+        <div id="texto-cambio" class="cambio-box">Cambio: $0.00</div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-cobro-cancelar" class="btn-secondary" type="button">Volver</button>
+        <button id="btn-confirmar-venta" class="btn-primary" type="button">Confirmar venta</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast oculto"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
