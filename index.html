@@ -12,47 +12,190 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-title">Paletería Mabel</span>
-      <span id="resumen-hoy" class="brand-sub">Hoy: $0.00 · 0 tickets</span>
+      <span id="topbar-negocio" class="brand-title">Paletería Mabel</span>
+      <span id="topbar-subtitulo" class="brand-sub">Sin turno · Hoy: $0.00</span>
     </div>
     <div class="topbar-actions">
-      <button id="btn-respaldo" class="btn-outline" type="button">Respaldar JSON</button>
+      <button id="btn-cambiar-usuario" class="btn-outline" type="button">Usuario</button>
     </div>
   </header>
 
-  <main class="workspace">
-    <section class="catalog-pane">
-      <div class="controls-bar">
-        <input id="input-busqueda" class="search-input" type="search" placeholder="Buscar paleta, helado o agua..." autocomplete="off">
-        <div id="barra-categorias" class="categories-row"></div>
+  <nav class="main-nav" aria-label="Navegación principal">
+    <button type="button" class="nav-tab active" data-view="cobrar">Cobrar</button>
+    <button type="button" class="nav-tab" data-view="ventas">Ventas y Corte</button>
+    <button type="button" class="nav-tab" data-view="productos">Productos</button>
+    <button type="button" class="nav-tab" data-view="ajustes">Ajustes</button>
+  </nav>
+
+  <main class="views-container">
+    <section id="view-cobrar" class="app-view active workspace">
+      <div class="catalog-pane">
+        <div id="banner-sin-turno" class="alert-banner oculto">
+          <span>No hay un turno abierto. Abre un turno para comenzar a cobrar.</span>
+          <button id="btn-banner-abrir-turno" class="btn-banner" type="button">Abrir turno</button>
+        </div>
+        <div class="controls-bar">
+          <input id="input-busqueda" class="search-input" type="search" placeholder="Buscar paleta, helado o agua..." autocomplete="off">
+          <div id="barra-categorias" class="categories-row"></div>
+        </div>
+        <div id="grid-productos" class="products-grid"></div>
       </div>
-      <div id="grid-productos" class="products-grid"></div>
+
+      <aside id="ticket-panel" class="ticket-panel">
+        <div class="ticket-header">
+          <div>
+            <h2>Ticket actual</h2>
+            <span id="cantidad-articulos" class="muted-small">0 artículos</span>
+          </div>
+          <div class="ticket-header-btns">
+            <button id="btn-vaciar" class="btn-text-danger" type="button">Vaciar</button>
+            <button id="btn-cerrar-ticket" class="btn-icon-close" type="button" aria-label="Cerrar ticket">✕</button>
+          </div>
+        </div>
+
+        <div id="lista-carrito" class="cart-list">
+          <p class="empty-state">Toca un producto para agregarlo al ticket.</p>
+        </div>
+
+        <div class="ticket-footer">
+          <div class="total-row">
+            <span>TOTAL</span>
+            <strong id="total-carrito">$0.00</strong>
+          </div>
+          <button id="btn-cobrar" class="btn-primary-lg" type="button" disabled>Cobrar</button>
+        </div>
+      </aside>
     </section>
 
-    <aside id="ticket-panel" class="ticket-panel">
-      <div class="ticket-header">
+    <section id="view-ventas" class="app-view page-pane">
+      <div class="page-header">
         <div>
-          <h2>Ticket actual</h2>
-          <span id="cantidad-articulos" class="muted-small">0 artículos</span>
+          <h2 class="page-title">Ventas y Corte de Caja</h2>
+          <p id="info-turno-actual" class="muted-small">Sin turno abierto</p>
         </div>
-        <div class="ticket-header-btns">
-          <button id="btn-vaciar" class="btn-text-danger" type="button">Vaciar</button>
-          <button id="btn-cerrar-ticket" class="btn-icon-close" type="button" aria-label="Cerrar ticket">✕</button>
+        <div class="header-actions">
+          <button id="btn-movimiento-caja" class="btn-outline-dark" type="button">Entrada / Salida</button>
+          <button id="btn-exportar-csv" class="btn-outline-dark" type="button">Exportar CSV</button>
+          <button id="btn-abrir-corte" class="btn-primary" type="button">Hacer Corte / Turno</button>
         </div>
       </div>
 
-      <div id="lista-carrito" class="cart-list">
-        <p class="empty-state">Toca un producto para agregarlo al ticket.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Total vendido</span>
+          <strong id="kpi-total">$0.00</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Tickets</span>
+          <strong id="kpi-tickets">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Efectivo esperado</span>
+          <strong id="kpi-efectivo-caja">$0.00</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Tarjeta / Transf.</span>
+          <strong id="kpi-otros-metodos">$0.00</strong>
+        </div>
       </div>
 
-      <div class="ticket-footer">
-        <div class="total-row">
-          <span>TOTAL</span>
-          <strong id="total-carrito">$0.00</strong>
-        </div>
-        <button id="btn-cobrar" class="btn-primary-lg" type="button" disabled>Cobrar</button>
+      <div class="subtabs-row">
+        <button type="button" class="subtab-btn active" data-subtab="turno">Turno actual</button>
+        <button type="button" class="subtab-btn" data-subtab="hoy">Hoy</button>
+        <button type="button" class="subtab-btn" data-subtab="cortes">Cortes guardados</button>
       </div>
-    </aside>
+
+      <div id="panel-movimientos" class="card-section oculto">
+        <h3 class="section-subtitle">Movimientos de caja del turno</h3>
+        <div id="lista-movimientos" class="compact-list"></div>
+      </div>
+
+      <div id="lista-ventas" class="records-list"></div>
+    </section>
+
+    <section id="view-productos" class="app-view page-pane">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Productos y Precios</h2>
+          <p class="muted-small">Agrega, edita precios, mayoreo o elimina productos.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-nuevo-producto" class="btn-primary" type="button">+ Nuevo producto</button>
+        </div>
+      </div>
+
+      <div class="admin-filters">
+        <input id="input-busqueda-admin" class="search-input" type="search" placeholder="Buscar producto..." autocomplete="off">
+        <select id="select-cat-admin" class="text-input">
+          <option value="Todas">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div id="lista-productos-admin" class="records-list"></div>
+    </section>
+
+    <section id="view-ajustes" class="app-view page-pane">
+      <div class="settings-grid">
+        <div class="card-section">
+          <h2 class="section-title">Ticket e Impresora</h2>
+          <form id="form-ticket" class="form-stack">
+            <label class="field-label" for="cfg-nombre-negocio">Nombre del negocio</label>
+            <input id="cfg-nombre-negocio" class="text-input" type="text" required>
+
+            <label class="field-label" for="cfg-encabezado">Dirección / Teléfono (una línea por dato)</label>
+            <textarea id="cfg-encabezado" class="text-input" rows="2" placeholder="Centro, Metepec, Hidalgo&#10;Tel: 771 000 0000"></textarea>
+
+            <label class="field-label" for="cfg-pie">Mensaje al pie del ticket</label>
+            <input id="cfg-pie" class="text-input" type="text" placeholder="¡Gracias por su compra!">
+
+            <label class="field-label" for="cfg-ancho">Ancho de papel térmico</label>
+            <select id="cfg-ancho" class="text-input">
+              <option value="58">58 mm (estándar mini térmica)</option>
+              <option value="80">80 mm (térmica ancha)</option>
+            </select>
+
+            <label class="check-row">
+              <input id="cfg-mostrar-al-cobrar" type="checkbox">
+              <span>Abrir vista de ticket al terminar cada venta</span>
+            </label>
+            <label class="check-row">
+              <input id="cfg-mostrar-mayoreo" type="checkbox">
+              <span>Mostrar etiqueta de mayoreo en el ticket</span>
+            </label>
+            <label class="check-row">
+              <input id="cfg-auto-imprimir" type="checkbox">
+              <span>Abrir diálogo de impresión automáticamente</span>
+            </label>
+
+            <div class="form-actions-inline">
+              <button type="submit" class="btn-primary">Guardar ajustes</button>
+              <button id="btn-probar-ticket" type="button" class="btn-outline-dark">Probar ticket</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-section">
+          <div class="section-header-inline">
+            <h2 class="section-title">Usuarios (Administrador)</h2>
+            <button id="btn-nuevo-usuario" class="btn-primary btn-sm" type="button">+ Crear usuario</button>
+          </div>
+          <p class="muted-small">Por ahora todos los usuarios creados tienen rol de Administrador.</p>
+          <div id="lista-usuarios" class="records-list"></div>
+        </div>
+
+        <div class="card-section">
+          <h2 class="section-title">Respaldos de seguridad</h2>
+          <p class="muted-small">Guarda una copia en JSON de productos, ventas, cortes, turnos y usuarios, o restaura un respaldo anterior.</p>
+          <div class="form-actions-inline">
+            <button id="btn-respaldo" class="btn-primary" type="button">Exportar JSON</button>
+            <label class="btn-outline-dark file-btn">
+              Restaurar JSON
+              <input id="input-restaurar-json" type="file" accept=".json,application/json" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <button id="mobile-cart-bar" class="mobile-cart-bar" type="button">
@@ -81,14 +224,12 @@
         <span>Total a cobrar</span>
         <strong id="cobro-total">$0.00</strong>
       </div>
-
       <span class="field-label">Método de pago</span>
       <div id="metodos-pago" class="segmented-row">
         <button type="button" class="seg-btn active" data-metodo="efectivo">Efectivo</button>
         <button type="button" class="seg-btn" data-metodo="transferencia">Transferencia</button>
         <button type="button" class="seg-btn" data-metodo="tarjeta">Tarjeta</button>
       </div>
-
       <div id="seccion-efectivo">
         <span class="field-label">Paga con</span>
         <div id="botones-rapidos" class="quick-cash-row">
@@ -101,7 +242,6 @@
         <input id="input-pago-con" class="text-input cash-input" type="number" inputmode="decimal" step="0.50" min="0" placeholder="0.00">
         <div id="texto-cambio" class="cambio-box">Cambio: $0.00</div>
       </div>
-
       <div class="modal-actions">
         <button id="btn-cobro-cancelar" class="btn-secondary" type="button">Volver</button>
         <button id="btn-confirmar-venta" class="btn-primary" type="button">Confirmar venta</button>
@@ -109,6 +249,209 @@
     </div>
   </div>
 
+  <div id="modal-producto" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="prod-modal-titulo">Nuevo producto</h3>
+      <form id="form-producto" class="form-stack">
+        <input id="prod-id" type="hidden">
+        <label class="field-label" for="prod-nombre">Nombre del producto</label>
+        <input id="prod-nombre" class="text-input" type="text" required placeholder="Ej. Paleta Coco">
+
+        <label class="field-label" for="prod-categoria">Categoría</label>
+        <select id="prod-categoria" class="text-input"></select>
+
+        <div class="two-cols">
+          <div>
+            <label class="field-label" for="prod-precio">Precio menudeo ($)</label>
+            <input id="prod-precio" class="text-input" type="number" inputmode="decimal" step="0.50" min="0" required>
+          </div>
+          <div>
+            <label class="field-label" for="prod-stock">Stock actual</label>
+            <input id="prod-stock" class="text-input" type="number" inputmode="numeric" step="1" min="0" required>
+          </div>
+        </div>
+
+        <div class="quick-stock-row">
+          <span class="muted-small">Sumar rápido:</span>
+          <button type="button" class="chip-sm btn-add-stock" data-add="5">+5</button>
+          <button type="button" class="chip-sm btn-add-stock" data-add="10">+10</button>
+          <button type="button" class="chip-sm btn-add-stock" data-add="20">+20</button>
+          <button type="button" class="chip-sm btn-add-stock" data-add="50">+50</button>
+        </div>
+
+        <div class="two-cols">
+          <div>
+            <label class="field-label" for="prod-mayoreo">Precio mayoreo (opc.)</label>
+            <input id="prod-mayoreo" class="text-input" type="number" inputmode="decimal" step="0.50" min="0" placeholder="Ej. 15">
+          </div>
+          <div>
+            <label class="field-label" for="prod-min-mayoreo">Piezas mín. mayoreo</label>
+            <input id="prod-min-mayoreo" class="text-input" type="number" inputmode="numeric" step="1" min="2" placeholder="Ej. 10">
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input id="prod-extras" type="checkbox">
+          <span>Permitir selector de extras y sabores al cobrar</span>
+        </label>
+
+        <div class="modal-actions">
+          <button id="btn-prod-cancelar" class="btn-secondary" type="button">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-movimiento" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Entrada o Salida de caja</h3>
+      <form id="form-movimiento" class="form-stack">
+        <label class="field-label" for="mov-tipo">Tipo de movimiento</label>
+        <select id="mov-tipo" class="text-input">
+          <option value="salida">Salida (compra insumos, retiro, pago)</option>
+          <option value="entrada">Entrada (cambio extra, ingreso)</option>
+        </select>
+
+        <label class="field-label" for="mov-monto">Monto ($)</label>
+        <input id="mov-monto" class="text-input" type="number" inputmode="decimal" step="0.50" min="0.50" required>
+
+        <label class="field-label" for="mov-motivo">Motivo</label>
+        <input id="mov-motivo" class="text-input" type="text" required placeholder="Ej. Bolsa de hielo, limón">
+
+        <div class="modal-actions">
+          <button id="btn-mov-cancelar" class="btn-secondary" type="button">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar movimiento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-corte" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Corte de Caja</h3>
+      <div id="corte-resumen" class="summary-box"></div>
+      <form id="form-corte" class="form-stack">
+        <label class="field-label" for="corte-contado">Efectivo contado en caja ($)</label>
+        <input id="corte-contado" class="text-input cash-input" type="number" inputmode="decimal" step="0.50" min="0" required>
+        <div id="corte-diferencia" class="cambio-box">Diferencia: $0.00</div>
+
+        <label class="field-label" for="corte-notas">Notas / observaciones (opcional)</label>
+        <input id="corte-notas" class="text-input" type="text" placeholder="Ej. Se dejan $200 de fondo">
+
+        <label class="check-row">
+          <input id="corte-cerrar-turno" type="checkbox" checked>
+          <span>Cerrar este turno e iniciar cambio de turno</span>
+        </label>
+
+        <div class="modal-actions">
+          <button id="btn-corte-cancelar" class="btn-secondary" type="button">Cancelar</button>
+          <button id="btn-corte-guardar" type="submit" class="btn-primary">Guardar corte</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-abrir-turno" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Abrir nuevo turno</h3>
+      <form id="form-abrir-turno" class="form-stack">
+        <label class="field-label" for="turno-usuario-select">Responsable del turno</label>
+        <select id="turno-usuario-select" class="text-input"></select>
+
+        <div id="bloque-pin-cambio" class="oculto">
+          <label class="field-label" for="turno-pin-cambio">PIN del usuario entrante</label>
+          <input id="turno-pin-cambio" class="text-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN">
+        </div>
+
+        <label class="field-label" for="turno-fondo-inicial">Fondo inicial en caja ($)</label>
+        <input id="turno-fondo-inicial" class="text-input cash-input" type="number" inputmode="decimal" step="0.50" min="0" value="0" required>
+
+        <div class="modal-actions">
+          <button id="btn-turno-cancelar" class="btn-secondary" type="button">Después</button>
+          <button type="submit" class="btn-primary">Abrir turno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-usuario" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="usr-modal-titulo">Crear usuario Administrador</h3>
+      <form id="form-usuario" class="form-stack">
+        <input id="usr-id" type="hidden">
+        <label class="field-label" for="usr-nombre">Nombre completo</label>
+        <input id="usr-nombre" class="text-input" type="text" required placeholder="Ej. Ana López">
+
+        <label class="field-label" for="usr-login">Nombre de usuario</label>
+        <input id="usr-login" class="text-input" type="text" required placeholder="Ej. ana">
+
+        <label id="usr-pin-label" class="field-label" for="usr-pin">PIN de acceso (4 a 8 dígitos)</label>
+        <input id="usr-pin" class="text-input" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="4 a 8 números">
+
+        <div class="muted-small">Rol asignado: <strong>Administrador</strong></div>
+
+        <label id="usr-grupo-activo" class="check-row oculto">
+          <input id="usr-activo" type="checkbox" checked>
+          <span>Usuario activo</span>
+        </label>
+
+        <div class="modal-actions">
+          <button id="btn-usr-cancelar" class="btn-secondary" type="button">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar usuario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-auth" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="auth-titulo">Acceso Administrador</h3>
+      <p id="auth-subtitulo" class="muted-small">Ingresa tu usuario y PIN para continuar.</p>
+      <form id="form-auth" class="form-stack">
+        <div id="auth-grupo-setup" class="form-stack oculto">
+          <label class="field-label" for="auth-nombre-setup">Tu nombre</label>
+          <input id="auth-nombre-setup" class="text-input" type="text" placeholder="Ej. Administrador Principal">
+
+          <label class="field-label" for="auth-login-setup">Usuario</label>
+          <input id="auth-login-setup" class="text-input" type="text" placeholder="Ej. admin">
+
+          <label class="field-label" for="auth-pin-setup">Crea un PIN (4 a 8 números)</label>
+          <input id="auth-pin-setup" class="text-input" type="password" inputmode="numeric" maxlength="8" placeholder="Ej. 1234">
+
+          <label class="field-label" for="auth-pin-confirm">Confirmar PIN</label>
+          <input id="auth-pin-confirm" class="text-input" type="password" inputmode="numeric" maxlength="8" placeholder="Repite tu PIN">
+        </div>
+
+        <div id="auth-grupo-login" class="form-stack oculto">
+          <label class="field-label" for="auth-select-user">Selecciona tu usuario</label>
+          <select id="auth-select-user" class="text-input"></select>
+
+          <label class="field-label" for="auth-pin-login">PIN</label>
+          <input id="auth-pin-login" class="text-input cash-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+        </div>
+
+        <p id="auth-error" class="error-text oculto"></p>
+
+        <button id="btn-auth-submit" class="btn-primary-lg" type="submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-ticket" class="modal-backdrop oculto" role="dialog" aria-modal="true">
+    <div class="modal-card modal-ticket-card">
+      <h3>Vista previa de ticket</h3>
+      <pre id="ticket-preview-box" class="receipt-preview"></pre>
+      <div class="ticket-actions-grid">
+        <button id="btn-ticket-imprimir" class="btn-primary" type="button">Imprimir / PDF</button>
+        <a id="btn-ticket-rawbt" class="btn-outline-dark btn-link" href="#">Enviar a RawBT</a>
+        <button id="btn-ticket-compartir" class="btn-outline-dark" type="button">Compartir / Copiar</button>
+        <button id="btn-ticket-cerrar" class="btn-secondary" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-area"></div>
   <div id="toast" class="toast oculto"></div>
 
   <script src="./app.js"></script>
